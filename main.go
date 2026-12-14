@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"math/rand"
-	"slices"
 	"sync"
 	"time"
 )
@@ -33,7 +32,15 @@ func maximum(data []int) int {
 	if len(data) < 1 {
 		return 0
 	}
-	return slices.Max(data)
+
+	m := data[0]
+	for _, v := range data[1:] {
+		if v > m {
+			m = v
+		}
+	}
+
+	return m
 }
 
 // maxChunks returns the maximum number of elements in a chunks.
